@@ -13,10 +13,12 @@
   header p { margin:0; opacity:.85; }
   main { max-width:980px; margin:0 auto; padding:24px 16px 40px; }
   .about { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px 20px; margin-bottom:22px; line-height:1.55; }
+  .about a { color:var(--navy); font-weight:600; }
   #player { display:none; background:#000; border-radius:10px; overflow:hidden; margin-bottom:10px; aspect-ratio:16/9; }
   #player iframe { width:100%; height:100%; border:0; display:block; }
   #nowPlaying { display:none; font-weight:600; margin:0 0 20px; }
   .search { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font-size:1rem; margin-bottom:14px; }
+  .sec { color:var(--navy); font-size:1.25rem; margin:22px 0 10px; }
   ol { list-style:none; margin:0; padding:0; }
   li { display:flex; align-items:center; gap:14px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin-bottom:8px; }
   li.ready { cursor:pointer; }
@@ -40,12 +42,16 @@
   <div class="about">
     Twenty-eight lectures on the economics, management and professional side of radiology practice:
     reimbursement, accounting, practice valuation, governance, leadership, contracts, credentialing,
-    malpractice and academic success. Click any lecture to play it.
+    malpractice and academic success, plus eight additional lectures. Click any lecture to play it.
+    Also on YouTube: <a href="https://www.youtube.com/playlist?list=PLC1cV9g0TomA" target="_blank" rel="noopener">Business of Radiology Video Series playlist</a>.
   </div>
   <div id="player"></div>
   <p id="nowPlaying"></p>
   <input class="search" id="q" type="search" placeholder="Search lectures…">
+  <h2 class="sec">Lecture Series</h2>
   <ol id="list"></ol>
+  <h2 class="sec">Additional Lectures</h2>
+  <ol id="list2"></ol>
 </main>
 <footer>© 2026 David M. Yousem, MD, MBA</footer>
 <script src="lectures.js"></script>
@@ -67,9 +73,13 @@
     window.scrollTo({ top: player.offsetTop - 10, behavior: "smooth" });
   }
   function render(filter) {
+    fill(list, LECTURES, filter);
+    fill(document.getElementById("list2"), typeof EXTRAS === "undefined" ? [] : EXTRAS, filter);
+  }
+  function fill(list, items, filter) {
     list.innerHTML = "";
     const f = (filter || "").toLowerCase();
-    LECTURES.filter(L => !f || L.title.toLowerCase().includes(f) || L.n === f).forEach(L => {
+    items.filter(L => !f || L.title.toLowerCase().includes(f) || L.n.toLowerCase() === f).forEach(L => {
       const ready = !!ytId(L.youtube);
       const li = document.createElement("li");
       li.className = ready ? "ready" : "soon";
